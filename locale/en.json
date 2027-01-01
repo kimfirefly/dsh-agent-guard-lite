@@ -1,0 +1,4 @@
+{
+  "title": "Agent Guard Lite",
+  "description": "Task triage rules, a work queue panel that prioritizes what needs a person, and stop memory. Defaults to observe-only: a model decision to accept never executes work by itself."
+}

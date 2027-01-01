@@ -1,0 +1,20 @@
+# dsh-agent-guard-lite —— Cordis / DSH 插件行配置
+#
+# 下面这一行注册宿主半边（lib/index.js：工具 + 斜杠命令 + 面板路由）。
+# 浏览器半边由 package.json 的 dsh.client 段声明（加载 ./client，即 lib/client.js）。
+#
+# 可用 config 字段（修改宿主配置前请先备份）：
+#   mode: observe     # 初始接单模式（仅在无历史状态文件时生效）：
+#                     #   observe = 仅观察，模型判 accept 也只记「本来会接」
+#                     #   auto    = 自动接单，判 accept 进「待人验收」队列（仍不自动执行）
+#   stateDir: ""      # 可选：state.json 存放目录；留空时用 $DSH_HOME/data/dsh-agent-guard-lite
+#                     #（未设置 DSH_HOME 时退到系统临时目录下的 data/dsh-agent-guard-lite）
+#   rules: []         # 预置接单规则：[{ id?, name, condition, keywords?, enabled? }]
+#                     #   keywords  走 Fast Path（程序关键词匹配）
+#                     #   condition 走 Slow Path（交给模型做语义判定）
+- insert:
+    - id: dsh-agent-guard-lite
+      name: dsh-agent-guard-lite
+      config:
+        mode: observe
+        rules: []
